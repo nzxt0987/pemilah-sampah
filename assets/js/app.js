@@ -825,7 +825,7 @@
   function renderRecentMini(items) {
     const body = $('recentMiniBody');
     if (!items.length) {
-      body.innerHTML = '<tr><td colspan="5" style="text-align:center;color:#6c8276;">Belum ada data deteksi. Mulai kamera atau upload gambar sampah!</td></tr>';
+      body.innerHTML = '<tr><td colspan="6" style="text-align:center;color:#6c8276;">Belum ada data deteksi. Mulai kamera atau upload gambar sampah!</td></tr>';
       return;
     }
     body.innerHTML = items
@@ -841,6 +841,7 @@
             <td><span class="badge ${badge}">${escapeHtml(r.predicted_label).toUpperCase()}</span></td>
             <td>${(Number(r.confidence) * 100).toFixed(1)}%</td>
             <td><small>${escapeHtml(r.created_at)}</small></td>
+            <td><button class="btn btn-danger" style="padding:3px 7px;font-size:0.72rem" title="Hapus log ini" onclick="window.__deleteScan(${Number(r.id)})">✕</button></td>
           </tr>`;
       })
       .join('');
@@ -1188,17 +1189,21 @@
     $('btnHistFilter').addEventListener('click', () => loadHistory(1));
     $('btnHistPrev').addEventListener('click', () => loadHistory(state.historyPage - 1));
     $('btnHistNext').addEventListener('click', () => loadHistory(state.historyPage + 1));
-    $('btnClearHistory').addEventListener('click', async () => {
+    const clearAllDbLogs = async () => {
       if (!confirm('Yakin ingin menghapus seluruh riwayat scan di MySQL?')) return;
       await fetch('api/history.php', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ action: 'clear_all' }),
       });
+      state.lastSavedScanId = null;
+      $('quickCorrectBar').style.display = 'none';
       loadHistory(1);
       loadStats();
-      showToast('Seluruh riwayat berhasil dikosongkan.');
-    });
+      showToast('Seluruh log deteksi berhasil dikosongkan.');
+    };
+    $('btnClearHistory').addEventListener('click', clearAllDbLogs);
+    $('btnClearMiniLog').addEventListener('click', clearAllDbLogs);
 
     $('settingsForm').addEventListener('submit', async (e) => {
       e.preventDefault();

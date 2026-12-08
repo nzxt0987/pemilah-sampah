@@ -191,6 +191,7 @@ try {
           <div class="card">
             <div class="card-header">
               <h2 class="card-title">Log Deteksi Terbaru (MySQL)</h2>
+              <button class="btn btn-danger" id="btnClearMiniLog" style="padding:4px 10px;font-size:0.76rem;">🗑️ Kosongkan Log</button>
             </div>
             <div class="table-wrap">
               <table>
@@ -201,10 +202,11 @@ try {
                     <th>Hasil</th>
                     <th>Yakin</th>
                     <th>Waktu</th>
+                    <th>Aksi</th>
                   </tr>
                 </thead>
                 <tbody id="recentMiniBody">
-                  <tr><td colspan="5" style="text-align:center;color:#6c8276;">Memuat data...</td></tr>
+                  <tr><td colspan="6" style="text-align:center;color:#6c8276;">Memuat data...</td></tr>
                 </tbody>
               </table>
             </div>

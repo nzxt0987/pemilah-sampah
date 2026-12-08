@@ -721,7 +721,7 @@
   function renderRecentMini(rows) {
     const tbody = $('recentMiniBody');
     if (!rows.length) {
-      tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;color:#6c8276;">Belum ada data deteksi.</td></tr>';
+      tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:#6c8276;">Belum ada data deteksi.</td></tr>';
       return;
     }
     tbody.innerHTML = rows
@@ -736,6 +736,7 @@
             <td><span class="badge ${badge}">${escapeHtml(r.predicted_label).toUpperCase()}</span></td>
             <td>${(Number(r.confidence) * 100).toFixed(1)}%</td>
             <td><small>${escapeHtml(r.created_at)}</small></td>
+            <td><button class="btn btn-danger" style="padding:3px 7px;font-size:0.72rem" title="Hapus log ini" onclick="window.__deleteScan(${Number(r.id)})">✕</button></td>
           </tr>`;
       })
       .join('');
@@ -1113,13 +1114,17 @@
     $('btnHistPrev').addEventListener('click', () => loadHistory(state.historyPage - 1));
     $('btnHistNext').addEventListener('click', () => loadHistory(state.historyPage + 1));
     $('btnExportCsv').addEventListener('click', exportCsvLocally);
-    $('btnClearHistory').addEventListener('click', () => {
+    const clearAllLocalLogs = () => {
       if (!confirm('Yakin ingin menghapus seluruh riwayat lokal browser?')) return;
       saveLocalScans([]);
+      state.lastSavedScanId = null;
+      $('quickCorrectBar').style.display = 'none';
       loadHistory(1);
       refreshStatsAndUi();
-      showToast('Seluruh riwayat lokal berhasil dikosongkan.');
-    });
+      showToast('Seluruh log deteksi berhasil dikosongkan.');
+    };
+    $('btnClearHistory').addEventListener('click', clearAllLocalLogs);
+    $('btnClearMiniLog').addEventListener('click', clearAllLocalLogs);
 
     $('settingsForm').addEventListener('submit', (e) => {
       e.preventDefault();
