@@ -1,0 +1,14 @@
+# Heavy training artifacts & caches (do not push to GitHub)
+ml/features_cache.npz
+ml/mobilenetv3_best.pt
+ml/mobilenetv2-12.onnx
+ml/mobilenetv2_feat.onnx
+
+# Local runtime uploads, audits & university report folders
+uploads/*.jpg
+uploads/*.jpeg
+uploads/*.png
+uploads/*.webp
+audit_code.txt
+laporan_tahap2/
+laporan_tahap3/

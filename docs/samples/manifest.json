@@ -1,0 +1,15 @@
+{
+  "counts": {
+    "organik": 13966,
+    "anorganik": 11111,
+    "total": 25077
+  },
+  "samples": [
+    { "filename": "O_10248.jpg", "true_label": "organik", "url": "samples/organik/O_10248.jpg" },
+    { "filename": "O_10373.jpg", "true_label": "organik", "url": "samples/organik/O_10373.jpg" },
+    { "filename": "O_11.jpg", "true_label": "organik", "url": "samples/organik/O_11.jpg" },
+    { "filename": "R_1.jpg", "true_label": "anorganik", "url": "samples/anorganik/R_1.jpg" },
+    { "filename": "R_10.jpg", "true_label": "anorganik", "url": "samples/anorganik/R_10.jpg" },
+    { "filename": "R_100.jpg", "true_label": "anorganik", "url": "samples/anorganik/R_100.jpg" }
+  ]
+}

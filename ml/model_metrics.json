@@ -1,0 +1,39 @@
+{
+  "model_name": "Fine-Tuned MobileNetV3-Large (Augmented)",
+  "backbone": "MobileNetV3-Large (ONNX opset 13)",
+  "dataset_path": "C:\\xampp\\htdocs\\dataset-sampah-organik-anorganik",
+  "total_organik": 13966,
+  "total_anorganik": 11111,
+  "train_samples": 20061,
+  "val_samples": 5016,
+  "accuracy": 0.9601,
+  "precision_organik": 0.9645,
+  "recall_organik": 0.9639,
+  "f1_organik": 0.9642,
+  "precision_anorganik": 0.9546,
+  "recall_anorganik": 0.9554,
+  "f1_anorganik": 0.955,
+  "precision_macro": 0.9596,
+  "recall_macro": 0.9596,
+  "f1_macro": 0.9596,
+  "f1_weighted": 0.9601,
+  "specificity_organik": 0.9554,
+  "specificity_anorganik": 0.9639,
+  "roc_auc": 0.9925,
+  "mse_prob": 0.0314,
+  "confusion_matrix": [
+    [
+      2693,
+      101
+    ],
+    [
+      99,
+      2123
+    ]
+  ],
+  "classes": [
+    "organik",
+    "anorganik"
+  ],
+  "training_seconds": 1544.05
+}

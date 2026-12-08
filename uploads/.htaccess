@@ -1,0 +1,7 @@
+# Defense-in-depth: prevent script execution in uploads directory
+<IfModule mod_php.c>
+    php_flag engine off
+</IfModule>
+<FilesMatch "\.(php|phtml|php3|php4|php5|phar|html|htm|js)$">
+    Require all denied
+</FilesMatch>

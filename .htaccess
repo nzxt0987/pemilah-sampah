@@ -1,0 +1,7 @@
+Options -Indexes
+
+<IfModule mod_mime.c>
+    AddType application/javascript .mjs
+    AddType application/wasm .wasm
+    AddType application/octet-stream .onnx
+</IfModule>
